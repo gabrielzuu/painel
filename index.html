@@ -111,6 +111,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase}
  <aside>
   <div class="logo"><span>✦</span><b id="logoTxt">Painel de Estudos</b></div>
   <nav id="nav"></nav>
+  <div class="mut" id="versao" style="margin:16px 10px 0;font-size:11px">versão 21/12 · 4</div>
  </aside>
  <main>
   <div class="top">
@@ -137,7 +138,7 @@ function seed(){
  return {cfg:{nome:'João',titulo:'Painel de Estudos',cor:'calma',custom:{pri:'#8e6fd1',bg:'#f4f0fb'}},
   cursos:[{id:CID0,nome:'Meu curso',cargo:'',banca:'',prova:'',metaSemana:20}],cursoAtual:CID0,
   materias:mats.map(([n,a])=>({id:uid(),curso:CID0,nome:n,principal:n==='CPA',assuntos:a.map(x=>({id:uid(),nome:x,inc:'media'}))})),
-  blocos:[],sessoes:[],erros:[],revisoes:[],v:3};
+  blocos:[],sessoes:[],erros:[],revisoes:[],v:4};
 }
 /* Intervalos da revisão espaçada (dias). Ver explicação na tela de Revisões. */
 const LAD=[1,3,7,15,30,60];
@@ -156,7 +157,7 @@ function migrar(d){
   d.revisoes=d.revisoes.filter(r=>!r._x);
   d.revisoes.forEach(r=>{if(r.etapa==null)r.etapa=Math.max(0,LAD.indexOf(r.ciclo))});
   d.v=2}
- if(d.v<3){if(!d.cfg.cor||d.cfg.cor==='lilas')d.cfg.cor='calma';d.v=3}
+ if(d.v<4){if(d.cfg.cor!=='escuro')d.cfg.cor='calma';d.v=4}
  return d}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -239,16 +240,16 @@ const matPrin=()=>(MATS().find(m=>m.principal)||MATS()[0]||{}).id;
 const MOTIVOS=['Não sabia o conteúdo','Confundi conceitos','Esqueci a lei ou regra','Li o enunciado errado','Falta de atenção','Chutei'];
 
 /* ===== Tema ===== */
-const TEMAS={calma:{pri:'#2f7d8a',bg:'#e3eaea'},lilas:{pri:'#7c5cc4',bg:'#e9e6f0'},azul:{pri:'#3b6fd1',bg:'#e5e9f1'},verde:{pri:'#2f8a68',bg:'#e4ece7'},rosa:{pri:'#c2507f',bg:'#efe6ea'},laranja:{pri:'#d06a2a',bg:'#efe8e1'},escuro:{pri:'#a58bf0',bg:'#17151e',dark:1}};
+const TEMAS={calma:{pri:'#2f7d8a',bg:'#d8e2e2'},lilas:{pri:'#7c5cc4',bg:'#e9e6f0'},azul:{pri:'#3b6fd1',bg:'#e5e9f1'},verde:{pri:'#2f8a68',bg:'#e4ece7'},rosa:{pri:'#c2507f',bg:'#efe6ea'},laranja:{pri:'#d06a2a',bg:'#efe8e1'},escuro:{pri:'#a58bf0',bg:'#17151e',dark:1}};
 function mix(h1,h2,p){const a=h1.match(/\w\w/g).map(x=>parseInt(x,16)),b=h2.match(/\w\w/g).map(x=>parseInt(x,16));return '#'+a.map((v,i)=>pad(Math.round(v*(1-p)+b[i]*p).toString(16))).join('')}
 function aplicaTema(){
  const t=S.cfg.cor==='custom'?S.cfg.custom:TEMAS[S.cfg.cor]||TEMAS.calma,r=document.documentElement.style;
  const dark=t.dark||parseInt(t.bg.slice(1,3),16)<90;
  r.setProperty('--pri',t.pri);r.setProperty('--bg',t.bg);
  r.setProperty('--side',dark?mix(t.bg,'#ffffff',.05):mix(t.bg,'#ffffff',.45));
- r.setProperty('--card',dark?mix(t.bg,'#ffffff',.07):mix(t.bg,'#ffffff',.6));
+ r.setProperty('--card',dark?mix(t.bg,'#ffffff',.07):mix(t.bg,'#ffffff',.5));
  r.setProperty('--pri2',dark?mix(t.bg,t.pri,.4):mix('#ffffff',t.pri,.25));
- r.setProperty('--soft',dark?mix(t.bg,t.pri,.14):mix(mix(t.bg,'#ffffff',.6),t.pri,.07));
+ r.setProperty('--soft',dark?mix(t.bg,t.pri,.14):mix(mix(t.bg,'#ffffff',.5),t.pri,.07));
  r.setProperty('--line',dark?mix(t.bg,'#ffffff',.14):mix(t.bg,'#000000',.07));
  r.setProperty('--txt',dark?'#eeeaf6':'#251f35');r.setProperty('--mut',dark?'#b3adc4':'#605a73');
 }
