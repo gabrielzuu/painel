@@ -5,38 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel de Estudos</title>
 <style>
-:root{--bg:#f4f0fb;--side:#dccff5;--card:#ffffff;--pri:#8e6fd1;--pri2:#c9b6ef;--soft:#ece4fa;--txt:#2e2640;--mut:#7d7491;--ok:#3fa877;--mid:#e9b730;--bad:#e05a5a;--rad:16px}
+:root{--bg:#f6f5fa;--side:#ffffff;--card:#ffffff;--pri:#7c5cc4;--pri2:#d9cef3;--soft:#f1edfa;--line:#e7e3f0;--txt:#251f35;--mut:#605a73;--ok:#2e9e6b;--mid:#e3a90c;--bad:#d64545;--rad:14px}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
 button,input,select,textarea{font:inherit;color:inherit}
 .app{display:flex;min-height:100vh}
-aside{width:220px;background:var(--side);padding:18px 12px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
+aside{width:220px;background:var(--side);border-right:1px solid var(--line);padding:18px 12px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
 .logo{font-weight:800;font-size:20px;margin:4px 8px 18px;display:flex;gap:8px;align-items:center}
 .logo span{width:30px;height:30px;border-radius:50%;background:var(--pri);display:inline-grid;place-items:center;color:#fff;font-size:15px}
 .grp{font-size:11px;color:var(--mut);margin:14px 10px 6px;text-transform:uppercase;letter-spacing:.04em}
 nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 12px;border-radius:12px;cursor:pointer;text-align:left}
-nav button.on{background:var(--card);font-weight:700;box-shadow:0 2px 8px #0001}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--pri);color:#fff;font-weight:700}
 .badge{background:var(--bad);color:#fff;border-radius:999px;font-size:10px;font-weight:800;padding:1px 7px;margin-left:auto}
 main{flex:1;padding:20px 26px;min-width:0}
 .top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
 .top .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cursoSel{width:auto;min-width:200px;max-width:100%;border-radius:999px;font-weight:700;background:var(--card);border:2px solid var(--pri);padding:7px 14px}
-.pill{background:var(--pri2);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px}
-.pill.w{background:var(--card)}
+.pill{background:var(--soft);color:var(--pri);border:1px solid var(--pri2);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px}
+.pill.w{background:var(--card);color:var(--txt);border-color:var(--line)}
 h1{font-size:26px;margin:6px 0 2px}
 .sub{color:var(--mut);margin:0 0 16px;font-size:13px}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .dash{grid-template-columns:1.6fr 1fr}
-.card{background:var(--card);border-radius:var(--rad);padding:16px;box-shadow:0 2px 10px #0000000a;min-width:0}
-.card.t{background:linear-gradient(135deg,var(--soft),var(--pri2))}
+.card{background:var(--card);border-radius:var(--rad);padding:16px;border:1px solid var(--line);box-shadow:0 1px 3px #1a10300d;min-width:0}
+.card.t{background:var(--card);border-top:4px solid var(--pri)}
+.card.t .big{color:var(--pri)}
 .card h3{margin:0 0 10px;font-size:15px}
 .card h4{margin:14px 0 4px;font-size:13px}
 .big{font-size:24px;font-weight:800}
 .lbl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 .kpis{display:flex;gap:22px;flex-wrap:wrap}
 label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--pri2);border-radius:10px;background:var(--card)}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 textarea{min-height:64px;resize:vertical}
 .btn{border:0;background:var(--pri);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
 .btn.s{background:var(--pri2);color:var(--txt)}
@@ -46,7 +48,7 @@ textarea{min-height:64px;resize:vertical}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:120px}
 .row>[style*="flex:0"]{flex:0 0 auto!important;min-width:0}
-.item{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.item{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 .item .b{flex:1;min-width:140px}
 .item small{color:var(--mut);display:block}
 .item.done{opacity:.55}
@@ -62,11 +64,13 @@ textarea{min-height:64px;resize:vertical}
 .cal button.ok .dot{background:var(--ok);color:#fff;font-weight:700}
 .cal button.meio .dot{background:var(--mid);color:#3a2e00;font-weight:700}
 .cal button.pulou .dot{background:var(--bad);color:#fff;font-weight:700}
-.cal button.today .dot{box-shadow:inset 0 0 0 2px var(--pri);font-weight:800}
-.cal button.sel .dot{outline:2px solid var(--txt);outline-offset:1px}
+.cal button.today .dot{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--pri);font-weight:800}
+.cal button.today:not(.ok):not(.meio):not(.pulou) .dot{background:var(--pri);color:#fff}
+.cal button.sel .dot{outline:2px dashed var(--txt);outline-offset:3px}
+.cal button.today.sel .dot{outline:none}
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:8px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--pri)}
 .clock{display:flex;justify-content:center;gap:6px;margin:16px 0;font-variant-numeric:tabular-nums}
 .clock b{background:var(--pri);color:#fff;font-size:44px;border-radius:12px;padding:8px 12px;min-width:58px;text-align:center}
@@ -75,11 +79,11 @@ textarea{min-height:64px;resize:vertical}
 .empty{color:var(--mut);font-size:13px;padding:8px 0}
 .weekbars{display:flex;gap:8px;align-items:flex-end;height:90px;margin-top:10px}
 .weekbars div{flex:1;text-align:center;font-size:10px;color:var(--mut)}
-.weekbars span{display:block;background:var(--pri);border-radius:6px 6px 0 0;margin-bottom:4px;min-height:3px}
+.weekbars span{display:block;background:var(--pri);opacity:.85;border-radius:6px 6px 0 0;margin-bottom:4px;min-height:3px}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
 .sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);cursor:pointer;box-shadow:0 0 0 1px var(--pri2)}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:7px 6px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:11px;color:var(--mut);text-transform:uppercase}
 .banner{background:#fff1cc;color:#3a2e00;border-radius:12px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .banner b{flex:1;min-width:200px}
@@ -130,10 +134,10 @@ function seed(){
   ['Matemática',['Porcentagem','Razão e proporção','Juros simples e compostos','Regra de três','Equações']],
   ['Informática',['Windows','Word / Writer','Excel / Calc','Internet e navegadores','Segurança da informação']],
   ['CPA',['(geral)']]];
- return {cfg:{nome:'João',titulo:'Painel de Estudos',cor:'lilas',custom:{pri:'#8e6fd1',bg:'#f4f0fb'}},
+ return {cfg:{nome:'João',titulo:'Painel de Estudos',cor:'calma',custom:{pri:'#8e6fd1',bg:'#f4f0fb'}},
   cursos:[{id:CID0,nome:'Meu curso',cargo:'',banca:'',prova:'',metaSemana:20}],cursoAtual:CID0,
   materias:mats.map(([n,a])=>({id:uid(),curso:CID0,nome:n,principal:n==='CPA',assuntos:a.map(x=>({id:uid(),nome:x,inc:'media'}))})),
-  blocos:[],sessoes:[],erros:[],revisoes:[],v:2};
+  blocos:[],sessoes:[],erros:[],revisoes:[],v:3};
 }
 /* Intervalos da revisão espaçada (dias). Ver explicação na tela de Revisões. */
 const LAD=[1,3,7,15,30,60];
@@ -152,6 +156,7 @@ function migrar(d){
   d.revisoes=d.revisoes.filter(r=>!r._x);
   d.revisoes.forEach(r=>{if(r.etapa==null)r.etapa=Math.max(0,LAD.indexOf(r.ciclo))});
   d.v=2}
+ if(d.v<3){if(!d.cfg.cor||d.cfg.cor==='lilas')d.cfg.cor='calma';d.v=3}
  return d}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -234,17 +239,18 @@ const matPrin=()=>(MATS().find(m=>m.principal)||MATS()[0]||{}).id;
 const MOTIVOS=['Não sabia o conteúdo','Confundi conceitos','Esqueci a lei ou regra','Li o enunciado errado','Falta de atenção','Chutei'];
 
 /* ===== Tema ===== */
-const TEMAS={lilas:{pri:'#8e6fd1',bg:'#f4f0fb'},azul:{pri:'#4a7fd6',bg:'#eef3fb'},verde:{pri:'#3f9b78',bg:'#edf7f2'},rosa:{pri:'#d0679a',bg:'#fbf0f5'},laranja:{pri:'#e0874a',bg:'#fcf3ec'},escuro:{pri:'#a58bf0',bg:'#1c1a24',dark:1}};
+const TEMAS={calma:{pri:'#2f7d8a',bg:'#e3eaea'},lilas:{pri:'#7c5cc4',bg:'#e9e6f0'},azul:{pri:'#3b6fd1',bg:'#e5e9f1'},verde:{pri:'#2f8a68',bg:'#e4ece7'},rosa:{pri:'#c2507f',bg:'#efe6ea'},laranja:{pri:'#d06a2a',bg:'#efe8e1'},escuro:{pri:'#a58bf0',bg:'#17151e',dark:1}};
 function mix(h1,h2,p){const a=h1.match(/\w\w/g).map(x=>parseInt(x,16)),b=h2.match(/\w\w/g).map(x=>parseInt(x,16));return '#'+a.map((v,i)=>pad(Math.round(v*(1-p)+b[i]*p).toString(16))).join('')}
 function aplicaTema(){
- const t=S.cfg.cor==='custom'?S.cfg.custom:TEMAS[S.cfg.cor]||TEMAS.lilas,r=document.documentElement.style;
+ const t=S.cfg.cor==='custom'?S.cfg.custom:TEMAS[S.cfg.cor]||TEMAS.calma,r=document.documentElement.style;
  const dark=t.dark||parseInt(t.bg.slice(1,3),16)<90;
  r.setProperty('--pri',t.pri);r.setProperty('--bg',t.bg);
- r.setProperty('--side',dark?mix(t.bg,'#ffffff',.06):mix(t.bg,t.pri,.22));
- r.setProperty('--card',dark?mix(t.bg,'#ffffff',.09):'#ffffff');
- r.setProperty('--pri2',dark?mix(t.bg,t.pri,.45):mix('#ffffff',t.pri,.38));
- r.setProperty('--soft',dark?mix(t.bg,t.pri,.18):mix('#ffffff',t.pri,.14));
- r.setProperty('--txt',dark?'#ece8f5':'#2e2640');r.setProperty('--mut',dark?'#a9a2bb':'#7d7491');
+ r.setProperty('--side',dark?mix(t.bg,'#ffffff',.05):mix(t.bg,'#ffffff',.45));
+ r.setProperty('--card',dark?mix(t.bg,'#ffffff',.07):mix(t.bg,'#ffffff',.6));
+ r.setProperty('--pri2',dark?mix(t.bg,t.pri,.4):mix('#ffffff',t.pri,.25));
+ r.setProperty('--soft',dark?mix(t.bg,t.pri,.14):mix(mix(t.bg,'#ffffff',.6),t.pri,.07));
+ r.setProperty('--line',dark?mix(t.bg,'#ffffff',.14):mix(t.bg,'#000000',.07));
+ r.setProperty('--txt',dark?'#eeeaf6':'#251f35');r.setProperty('--mut',dark?'#b3adc4':'#605a73');
 }
 
 /* ===== Navegação ===== */
@@ -640,7 +646,7 @@ V.cfg=()=>`<h1>Configurações</h1><p class="sub">Suas informações pessoais e 
   <label>Seu nome (saudação)</label><input id="cN" value="${esc(S.cfg.nome)}">
   <label>Nome do painel</label><input id="cT" value="${esc(S.cfg.titulo)}">
   <button class="btn" style="margin-top:12px" onclick="salvaCfg()">Salvar</button></div>
- <div class="card"><h3>Cores</h3><div class="sw">${Object.entries(TEMAS).map(([k,t])=>`<button title="${k}" style="background:linear-gradient(135deg,${t.bg} 50%,${t.pri} 50%)" onclick="S.cfg.cor='${k}';save();render()"></button>`).join('')}</div>
+ <div class="card"><h3>Cores</h3><div class="sw">${Object.entries(TEMAS).map(([k,t])=>`<button title="${k==='calma'?'calma (recomendado para estudar)':k}" style="background:linear-gradient(135deg,${t.bg} 50%,${t.pri} 50%)" onclick="S.cfg.cor='${k}';save();render()"></button>`).join('')}</div>
   <p class="mut">Ou escolha as suas:</p><div class="row"><div><label>Cor principal</label><input type="color" value="${S.cfg.custom.pri}" onchange="S.cfg.custom.pri=this.value;S.cfg.cor='custom';save();render()" style="height:42px;padding:2px"></div>
   <div><label>Fundo</label><input type="color" value="${S.cfg.custom.bg}" onchange="S.cfg.custom.bg=this.value;S.cfg.cor='custom';save();render()" style="height:42px;padding:2px"></div></div></div></div>`;
 function salvaCfg(){const v=i=>document.getElementById(i).value;S.cfg.nome=v('cN').trim()||'João';S.cfg.titulo=v('cT').trim()||'Painel de Estudos';save();render();alert('Salvo.')}
